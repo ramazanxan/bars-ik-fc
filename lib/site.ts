@@ -1,7 +1,11 @@
 export const siteConfig = {
   name: "ФК «Барс» Иссык-Куль",
   shortName: "Барс",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   social: {
     instagram: "https://www.instagram.com/barsissykkul",
   },

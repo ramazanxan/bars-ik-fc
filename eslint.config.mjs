@@ -16,7 +16,18 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "raw/**", "next-env.d.ts"],
+    ignores: [
+      "node_modules/**",
+      ".next/**",
+      ".next-build/**",
+      "media/**",
+      "migrations/**",
+      "graphify-out/**",
+      "out/**",
+      "build/**",
+      "raw/**",
+      "next-env.d.ts",
+    ],
   },
 ];
 

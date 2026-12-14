@@ -16,13 +16,18 @@
     "seed": "payload run scripts/seed.ts --use-swc",
     "db:up": "docker compose up -d",
     "db:local": "node scripts/dev-db.mjs",
-    "photos:import": "payload run scripts/import-photos.ts --use-swc"
+    "photos:import": "payload run scripts/import-photos.ts --use-swc",
+    "ci": "payload migrate --use-swc && next build",
+    "migrate:create": "payload migrate:create --use-swc",
+    "prod:migrate": "node --env-file=.env.production.local --env-file=scripts/prod-mode.env node_modules/payload/bin.js migrate --use-swc",
+    "prod:transfer": "node --env-file=.env.production.local --env-file=scripts/prod-mode.env node_modules/payload/bin.js run scripts/transfer-to-prod.ts --use-swc"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@payloadcms/db-postgres": "^3.96.0",
     "@payloadcms/next": "^3.96.0",
     "@payloadcms/richtext-lexical": "^3.96.0",
+    "@payloadcms/storage-vercel-blob": "^3.96.0",
     "@payloadcms/ui": "^3.96.0",
     "@radix-ui/react-slot": "^1.5.3",
     "@react-three/drei": "^10.7.9",
