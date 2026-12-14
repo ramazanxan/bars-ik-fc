@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# allow env example
+!.env.example
+
+# raw media sources (optimized output lives in /public)
+/raw
+
+# graphify
+graphify-out/
+
+# payload uploads (local dev)
+/media
+/.next-build
+
+# local Claude Code settings
+/.claude/
+.omc/
